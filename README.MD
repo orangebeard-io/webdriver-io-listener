@@ -13,7 +13,7 @@
       alt="NPM Version" />
   </a>
   <a href="https://github.com/orangebeard-io/webdriver-io-listener/actions">
-    <img src="https://img.shields.io/github/workflow/status/orangebeard-io/webdriver-io-listener/release?style=flat-square"
+    <img src="https://img.shields.io/github/actions/workflow/status/orangebeard-io/webdriver-io-listener/release.yml?style=flat-square"
       alt="Build Status" />
   </a>
   <a href="https://github.com/orangebeard-io/webdriver-io-listener/blob/master/LICENSE">
@@ -32,35 +32,45 @@
 
 ## Installation
 
+Requires WebdriverIO 9 or 10.
+
 ### Install the npm package
 
 ```shell
-npm install @orangebeard-io/wdio-orangebeard-reporter
+npm install --save-dev @orangebeard-io/wdio-orangebeard-reporter
 ```
 
 ## Configuration
 
-In your wdio config file(s), import the service and reporter and provide the necessary configuration
+In your WebdriverIO config file, import the service and the reporter and give both the same configuration:
 
 ```JavaScript
-import {OrangebeardService, OrangebeardReporter} from 'wdio-orangebeard-reporter'
+import { OrangebeardService, OrangebeardReporter } from '@orangebeard-io/wdio-orangebeard-reporter'
 
 const orangebeardConfig = {
-  token: '00000000-0000-0000-00000000',
   endpoint: 'https://my.orangebeard.app',
+  token: 'obp_YOUR_TOKEN',
   project: 'my_project',
-  testset: 'WebdriverIO Test',	
-  description: "A WDIO Test Run"
-};
+  testset: 'WebdriverIO Test',
+  description: 'A WDIO Test Run',
+  attributes: 'branch:main;smoke'
+}
+
+export const config = {
+  // ...
+  reporters: [[OrangebeardReporter, orangebeardConfig]],
+  services: [[OrangebeardService, orangebeardConfig]]
+}
 ```
 
-Then add the responder and service to the reporters and services array, providing the configuration object
+The service starts and finishes the test run; the reporter reports the results. Both are needed.
 
-```JavaScript
-reporters: [[OrangebeardReporter, orangebeardConfig]],
-services: [[OrangebeardService, orangebeardConfig]],
-```
+`token` is a personal access token with the `listener` scope, granted for your organization and project. The older listener token (UUID) still works, but is deprecated and stops working on 1 April 2027. Keep tokens out of your repository: any option can be left out of the configuration and provided through `orangebeard.json` or the environment variables `ORANGEBEARD_ENDPOINT`, `ORANGEBEARD_TOKEN`, `ORANGEBEARD_PROJECT`, `ORANGEBEARD_TESTSET`, `ORANGEBEARD_DESCRIPTION` and `ORANGEBEARD_ATTRIBUTES`. Options in the WebdriverIO config take precedence.
 
 ### Running
 
-Now run your tests normally and get results in Orangebeard
+Now run your tests normally and get results in Orangebeard.
+
+## Upgrading from 1.x
+
+Version 2 supports WebdriverIO 9 and 10 only, and is an ES module. The configuration options are unchanged; the `debug` option no longer exists.
