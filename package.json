@@ -1,6 +1,6 @@
 {
   "name": "@orangebeard-io/wdio-orangebeard-reporter",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A reporter and service to send WDIO test output to Orangebeard",
   "type": "module",
   "main": "build/index.js",
