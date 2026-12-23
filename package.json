@@ -41,12 +41,13 @@
   },
   "homepage": "https://github.com/orangebeard-io/webdriver-io-listener#readme",
   "dependencies": {
-    "@orangebeard-io/javascript-client": "^2.0.12"
+    "@orangebeard-io/javascript-client": "^2.0.14"
   },
   "peerDependencies": {
     "@wdio/reporter": "^9.0.0 || ^10.0.0"
   },
   "devDependencies": {
+    "@orangebeard-io/vitest-orangebeard-reporter": "^1.0.1865",
     "@types/node": "^24.19.4",
     "@wdio/reporter": "^10.2.0",
     "@wdio/types": "^10.2.0",
